@@ -1,15 +1,24 @@
 """Funniest One-Line World Prediction for 2030."""
 
 PREDICTION = (
-    "In 2030, couples will argue less about chores and more about "
-    "whose AI assistant promised the other one's assistant a weekend off."
+    "In 2030, couples won't fight over chores; they'll fight over whose "
+    "AI assistant secretly promised the other's assistant weekends off."
 )
 
 
+def validate(line: str) -> str:
+    """Return the line unchanged if it obeys the one-line brief."""
+    if not line or "\n" in line or "\r" in line:
+        raise ValueError("prediction must be exactly one non-empty line")
+    if len(line) > 180:
+        raise ValueError("prediction exceeds 180 characters")
+    if not line.isascii():
+        raise ValueError("prediction must be plain English text")
+    return line
+
+
 def main() -> None:
-    assert len(PREDICTION) <= 180
-    assert "\n" not in PREDICTION
-    print(PREDICTION)
+    print(validate(PREDICTION))
 
 
 if __name__ == "__main__":
